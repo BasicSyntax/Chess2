@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/OpenChess.iml" filepath="$PROJECT_DIR$/OpenChess.iml" />
+      <module fileurl="file://$PROJECT_DIR$/com.component.idri/com.component.idri.iml" filepath="$PROJECT_DIR$/com.component.idri/com.component.idri.iml" />
+      <module fileurl="file://$PROJECT_DIR$/com.user.idri/com.user.idri.iml" filepath="$PROJECT_DIR$/com.user.idri/com.user.idri.iml" />
+    </modules>
+  </component>
+</project>
