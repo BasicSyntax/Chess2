@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="move version">
+    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="spacing issue">
       <change beforePath="$PROJECT_DIR$/com.user.idri/src/com/user/idri/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/com.user.idri/src/com/user/idri/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/com.component.idri/module-info.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/com.component.idri/module-info.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/com.user.idri/module-info.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/com.user.idri/module-info.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,7 +26,10 @@
   <component name="GitHubPullRequestSearchHistory"><![CDATA[{
   "lastFilter": {
     "state": "OPEN",
-    "assignee": "BasicSyntax"
+    "assignee": "BasicSyntax",
+    "reviewState": "REQUIRED",
+    "author": "BasicSyntax",
+    "label": "documentation"
   }
 }]]></component>
   <component name="GithubPullRequestsUISettings">
@@ -129,7 +133,15 @@
       <option name="project" value="LOCAL" />
       <updated>1701654162834</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="spacing issue">
+      <option name="closed" value="true" />
+      <created>1701654230139</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1701654230139</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -147,6 +159,7 @@
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
     <MESSAGE value="Initial build" />
     <MESSAGE value="move version" />
-    <option name="LAST_COMMIT_MESSAGE" value="move version" />
+    <MESSAGE value="spacing issue" />
+    <option name="LAST_COMMIT_MESSAGE" value="spacing issue" />
   </component>
 </project>
