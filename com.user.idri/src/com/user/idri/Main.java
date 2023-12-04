@@ -7,5 +7,6 @@ public class Main {
         BasicComponent bc = new BasicComponent("KingPiece");
         System.out.println(bc.getComponent());
 
+
     }
 }
