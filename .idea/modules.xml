@@ -3,8 +3,9 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/OpenChess.iml" filepath="$PROJECT_DIR$/OpenChess.iml" />
-      <module fileurl="file://$PROJECT_DIR$/com.component.idri/com.component.idri.iml" filepath="$PROJECT_DIR$/com.component.idri/com.component.idri.iml" />
-      <module fileurl="file://$PROJECT_DIR$/com.user.idri/com.user.idri.iml" filepath="$PROJECT_DIR$/com.user.idri/com.user.idri.iml" />
+      <module fileurl="file://$PROJECT_DIR$/com.basicsyntax.logic/com.basicsyntax.logic.iml" filepath="$PROJECT_DIR$/com.basicsyntax.logic/com.basicsyntax.logic.iml" />
+      <module fileurl="file://$PROJECT_DIR$/com.basicsyntax.userinterface/com.basicsyntax.userinterface.iml" filepath="$PROJECT_DIR$/com.basicsyntax.userinterface/com.basicsyntax.userinterface.iml" />
+      <module fileurl="file://$PROJECT_DIR$/com.basicsyntax.viewcontroller/com.basicsyntax.viewcontroller.iml" filepath="$PROJECT_DIR$/com.basicsyntax.viewcontroller/com.basicsyntax.viewcontroller.iml" />
     </modules>
   </component>
 </project>
