@@ -1,3 +1,4 @@
-open module com.component.idri {
-    exports com.component.idri to com.user.idri;
+open module com.basicsyntax.userinterface {
+    requires java.desktop;
+    exports com.basicsyntax.userinterface to com.basicsyntax.viewcontroller;
 }

@@ -7,5 +7,7 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module" module-name="com.basicsyntax.logic" />
+    <orderEntry type="module" module-name="com.basicsyntax.userinterface" />
   </component>
 </module>
