@@ -1,6 +1,6 @@
 package com.idreesrobinson.chessfour.view;
 
-import com.idreesrobinson.chessfour.model.gamemodels.Piece;
+import com.idreesrobinson.chessfour.model.Piece;
 import javafx.scene.layout.StackPane;
 
 public class Square extends StackPane {
@@ -12,12 +12,11 @@ public class Square extends StackPane {
     private boolean containsPiece;
     private String nameOfPiecePlaced = "No piece placed";
 
-    public Square(int x, int y) {
+    public Square(int x, int y, String squareName) {
         this.X_COORDINATE = x;
         this.Y_COORDINATE = y;
-        this.NOTATION_BASED_SQUARE_NAME = String.valueOf((char) (x + 97)) + (y + 1);
+        this.NOTATION_BASED_SQUARE_NAME = squareName;
         this.containsPiece = false;
-        System.out.println(this);
     }
 
     public boolean isPiecePlaced() {

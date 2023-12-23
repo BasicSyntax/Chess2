@@ -1,17 +1,18 @@
 package com.idreesrobinson.chessfour.view;
 
-import com.idreesrobinson.chessfour.model.gamemodels.Pawn;
-import com.idreesrobinson.chessfour.model.gamemodels.Piece;
+import com.idreesrobinson.chessfour.model.*;
 import javafx.geometry.Insets;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ChessBoard {
 
     public GridPane chessBoard;
-    public ArrayList<Square> squares = new ArrayList<>();
+    public Map<String, Square> squares = new HashMap<>();
     String theme;
     Color color1 = Color.web("#c2b998");
     Color color2 = Color.web("#724319");
@@ -26,7 +27,8 @@ public class ChessBoard {
     private void makeBoard(GridPane chessBoard) {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                Square square = new Square(i, j);
+                String squareName = String.valueOf((char) (i + 97)) + (j + 1);
+                Square square = new Square(i, j, squareName);
                 //square.setName("Square" + i + j);
                 square.setPrefHeight(65);
                 square.setPrefWidth(65);
@@ -41,7 +43,7 @@ public class ChessBoard {
                 }
 
                 chessBoard.add(square, i, j, 1, 1);
-                squares.add(square);
+                squares.put(squareName, square);
             }
         }
         addPieces();
@@ -54,15 +56,36 @@ public class ChessBoard {
 
     private void addPieces() {
 
+        for (Map.Entry<String, Square> sq : squares.entrySet()) {
+            System.out.println(sq.getKey() + "/" + sq.getValue());
+        }
+        /*
         for (var sq : squares) {
-            if(sq.getName().equals("c2")){
-                Pawn a2 = new Pawn("white", sq.getX(), sq.getY(), "Pawn");
-                addPiece(sq, a2);
+
+            // black pieces first
+            var colour = "black";
+            if(sq.getY() == 0){
+                if(sq.getX() == 0 || sq.getX() == 7) addPiece(sq, new Rook(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 1 || sq.getX() == 6) addPiece(sq, new Bishop(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 2 || sq.getX() == 5) addPiece(sq, new Knight(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 3) addPiece(sq, new Queen(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 4) addPiece(sq, new King(colour, sq.getX(), sq.getY()));
             }
-            if(sq.getName().equals("g7")){
-                Pawn g7 = new Pawn("black", sq.getX(), sq.getY(), "Pawn");
-                addPiece(sq, g7);
+            if(sq.getY() == 1) addPiece(sq, new Pawn(colour, sq.getX(), sq.getY()));
+
+            // white pieces now
+            colour = "white";
+            if(sq.getY() == 6) addPiece(sq, new Pawn(colour, sq.getX(), sq.getY()));
+
+            if(sq.getY() == 7){
+                if(sq.getX() == 0 || sq.getX() == 7) addPiece(sq, new Rook(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 1 || sq.getX() == 6) addPiece(sq, new Bishop(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 2 || sq.getX() == 5) addPiece(sq, new Knight(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 3) addPiece(sq, new Queen(colour, sq.getX(), sq.getY()));
+                if(sq.getX() == 4) addPiece(sq, new King(colour, sq.getX(), sq.getY()));
             }
         }
+        
+         */
     }
 }
