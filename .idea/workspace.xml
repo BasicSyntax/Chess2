@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="Detailed piece design, onscreen effects, refactored to better fit MVVC design">
+    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="Replacing background highlight after unselecting a chess piece">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/main/java/com/idreesrobinson/chessfour/view/ChessBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/main/java/com/idreesrobinson/chessfour/view/ChessBoard.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -220,7 +221,14 @@
       <option name="project" value="LOCAL" />
       <updated>1703958393517</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Replacing background highlight after unselecting a chess piece">
+      <created>1703960159851</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1703960159851</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -241,6 +249,7 @@
     <MESSAGE value="spacing issue" />
     <MESSAGE value="added second version design" />
     <MESSAGE value="Detailed piece design, onscreen effects, refactored to better fit MVVC design" />
-    <option name="LAST_COMMIT_MESSAGE" value="Detailed piece design, onscreen effects, refactored to better fit MVVC design" />
+    <MESSAGE value="Replacing background highlight after unselecting a chess piece" />
+    <option name="LAST_COMMIT_MESSAGE" value="Replacing background highlight after unselecting a chess piece" />
   </component>
 </project>
