@@ -7,6 +7,8 @@ import com.idreesrobinson.chessfour.view.Square;
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
 
+import java.util.List;
+
 public class ViewController {
 
     @FXML
@@ -47,11 +49,11 @@ public class ViewController {
     }
 
     public static void deselectPiece(Piece clickedPiece) {
-        if (clickedPiece == null) return;
-        if (clickedPiece.getType().equals("Pawn")) {
+        if (clickedPiece != null
+                && clickedPiece.getType().equals("Pawn")) {
             GameEffects.unhighlightClickedPiece(clickedPiece);
+            clickedPiece = null;
         }
-        clickedPiece = null;
     }
 
     public static void movePiece(Square square, Piece clickedPiece) {

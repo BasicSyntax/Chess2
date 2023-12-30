@@ -9,29 +9,32 @@ import javafx.scene.paint.Color;
 
 public class GameEffects {
 
-    static Color colourCanMakeMove = Color.web("#25D031");
-    Color colourCanTakePiece = Color.web("#D0254D");
+    private static final Color colourCanMakeMove = Color.web("#25D031");
+    private static final Color colourCanTakePiece = Color.web("#D0254D");
     //Color colourCanDefend = Color.web("#c2b998");
 
-    public static void highlightClickedPiece(Piece clickedPiece){
+    public static void highlightClickedPiece(Piece clickedPiece) {
         DropShadow borderGlow = new DropShadow();
         borderGlow.setColor(Color.BLACK);
         borderGlow.setOffsetX(0f);
         borderGlow.setOffsetY(0f);
         clickedPiece.setEffect(borderGlow);
     }
-    public static void highlightSquare(Square square){
+
+    public static void highlightSquare(Square square) {
         Glow glow = new Glow();
         glow.setLevel(0.3);
         square.setEffect(glow);
         square.setBorder(new Border(
                 new BorderStroke(Color.BLACK,
-                BorderStrokeStyle.SOLID,
-                CornerRadii.EMPTY,
-                new BorderWidths(1.2))));
+                        BorderStrokeStyle.SOLID,
+                        CornerRadii.EMPTY,
+                        new BorderWidths(1.2))));
 
+        ChessBoard.setSquareToLightColour(square);
         square.setBackground(new Background(new BackgroundFill(colourCanMakeMove, CornerRadii.EMPTY, Insets.EMPTY)));
 
+        System.out.println("Highlighting " + square + " Square");
 
     }
 
@@ -54,10 +57,23 @@ public class GameEffects {
         }
         sq.setEffect(new Glow(0));
 
-        // if coords add to even then make burgandy else dust
-        sq.setBackground(new Background(new BackgroundFill(colourCanMakeMove, CornerRadii.EMPTY, Insets.EMPTY)));
+        System.out.println("Checking that the square \""
+                + sq
+                + " on ("
+                + sq.getX()
+                + ", "
+                + sq.getY()
+                + "), should be on "
+                + ((sq.getX() + sq.getY()) % 2 == 0 ? "a dark square" : "a light square"));
+        if ((sq.getX() + sq.getY()) % 2 == 0)
+            ChessBoard.setSquareToDarkColour(sq);
+        else
+            ChessBoard.setSquareToLightColour(sq);
     }
 
-    public void highlightAttackablePieceSquares(){}
-    public void highlightDefendablePieceSquares(){}
+    public void highlightAttackablePieceSquares() {
+    }
+
+    public void highlightDefendablePieceSquares() {
+    }
 }
