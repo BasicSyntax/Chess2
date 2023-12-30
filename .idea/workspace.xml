@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="Replacing background highlight after unselecting a chess piece">
+    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="fix reverse coordinates issue">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/main/java/com/idreesrobinson/chessfour/view/ChessBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/main/java/com/idreesrobinson/chessfour/view/ChessBoard.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +72,7 @@
     "git-widget-placeholder": "master",
     "jdk.selected.JAVA_MODULE": "19",
     "last_directory_selection": "/home/lemon/IdeaProjects/OpenChess/com.component.idri/src",
-    "last_opened_file_path": "C:/Users/beaus/IdeaProjects/OpenChess/src/main",
+    "last_opened_file_path": "C:/Users/beaus/IdeaProjects/OpenChess/src",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2"
@@ -81,9 +80,9 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\beaus\IdeaProjects\OpenChess\src" />
       <recent name="C:\Users\beaus\IdeaProjects\OpenChess\src\main" />
       <recent name="C:\Users\beaus\IdeaProjects\OpenChess" />
-      <recent name="C:\Users\beaus\IdeaProjects\OpenChess\src" />
       <recent name="C:\Users\beaus\IdeaProjects\OpenChess\com.basicsyntax.userinterface" />
     </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
@@ -228,7 +227,14 @@
       <option name="project" value="LOCAL" />
       <updated>1703960159851</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="fix reverse coordinates issue">
+      <created>1703961466198</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1703961466198</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -250,6 +256,7 @@
     <MESSAGE value="added second version design" />
     <MESSAGE value="Detailed piece design, onscreen effects, refactored to better fit MVVC design" />
     <MESSAGE value="Replacing background highlight after unselecting a chess piece" />
-    <option name="LAST_COMMIT_MESSAGE" value="Replacing background highlight after unselecting a chess piece" />
+    <MESSAGE value="fix reverse coordinates issue" />
+    <option name="LAST_COMMIT_MESSAGE" value="fix reverse coordinates issue" />
   </component>
 </project>

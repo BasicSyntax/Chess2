@@ -1,12 +1,12 @@
 package com.idreesrobinson.chessfour.model;
 
-import com.idreesrobinson.chessfour.view.Square;
+import com.idreesrobinson.chessfour.view.ChessBoard;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import static com.idreesrobinson.chessfour.view.Square.generateSquareNameFromCoordinates;
+import static com.idreesrobinson.chessfour.model.Square.generateSquareNameFromCoordinates;
 
 public class Pawn extends Piece {
 
@@ -18,17 +18,114 @@ public class Pawn extends Piece {
 
     public List<String> getPossibleMoves() {
         var possibleMovesList = new ArrayList<String>();
-        if(Objects.equals(this.colour, "white")){
+        if (Objects.equals(this.colour, "white")) {
 
-            // is pawn on starting pos? then check two moves ahead
-            possibleMovesList.add(generateSquareNameFromCoordinates((int) (getXCoord()), (int) getYCoord() + 1));
-            possibleMovesList.add(generateSquareNameFromCoordinates((int) (getXCoord()), (int) getYCoord() + 2));
+            while (getXCoord() >= 0 && getXCoord() <= 8 && getYCoord() >= 0 && getYCoord() <= 8) {
+                // is pawn on starting pos? then check two moves ahead
+                int xCoordForward = (int) (getXCoord());
+                int yCoordForward = (int) (getYCoord() + 1);
+                int yCoordForwardStartingLeap = (int) (getYCoord() + 2);
+                int xCoordForwardLeft = (int) (getXCoord() - 1);
+                int yCoordForwardLeft = (int) (getYCoord() + 1);
+                int xCoordForwardRight = (int) (getXCoord() + 1);
+                int yCoordForwardRight = (int) (getYCoord() + 1);
 
-            // is pawn blocked either two squares in front or one square in front?
+                // if no piece is placed one space ahead
+                var sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
+                if (sq != null && !sq.isPiecePlaced()) {
+                    //System.out.println("Potential move pawn one space forward has space to move");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
+                } else {
+                    //System.out.println("Potential move cannot be done - piece on square one space forward");
+                }
 
-            // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
+                // if piece is on row 1 and no piece is placed two spaces ahead
+                sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
+                if (getYCoord() == 1 && sq != null && !sq.isPiecePlaced()) {
+                    //System.out.println("Potential move pawn to two spaces ahead has space to move");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
+                } else {
+                    //System.out.println("Potential move cannot be done - piece on square two spaces forward");
+                }
 
-            return possibleMovesList;
+                // if opponents piece is diagonal left
+                sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+                if (sq != null && sq.isPiecePlaced()) {
+                    //System.out.println("Potential move has a piece to take diagonal forward-left");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+                } else {
+                    //System.out.println("Potential move cannot be done - no piece to take on square forward-left");
+                }
+
+                // if opponents piece is diagonal right
+                sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
+                if (sq != null && sq.isPiecePlaced()) {
+                    //System.out.println("Potential move has a piece to take diagonal forward-left");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
+                } else {
+                    //System.out.println("Potential move cannot be done - no piece to take on square forward-left");
+                }
+
+                // is pawn blocked either two squares in front or one square in front?
+
+                // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
+
+                return possibleMovesList;
+            }
+        } else if (Objects.equals(this.colour, "black")){
+            while (getXCoord() >= 0 && getXCoord() <= 8 && getYCoord() >= 0 && getYCoord() <= 8) {
+
+                // is pawn on starting pos? then check two moves ahead
+                int xCoordForward = (int) (getXCoord());
+                int yCoordForward = (int) (getYCoord() - 1);
+                int yCoordForwardStartingLeap = (int) (getYCoord() - 2);
+                int xCoordForwardLeft = (int) (getXCoord() + 1);
+                int yCoordForwardLeft = (int) (getYCoord() - 1);
+                int xCoordForwardRight = (int) (getXCoord() - 1);
+                int yCoordForwardRight = (int) (getYCoord() - 1);
+
+                // if no piece is placed one space ahead
+                var sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
+                if (sq != null && !sq.isPiecePlaced()) {
+                    //System.out.println("Potential move pawn one space forward has space to move");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
+                } else {
+                    //System.out.println("Potential move cannot be done - piece on square one space forward");
+                }
+
+                // if piece is on row 1 and no piece is placed two spaces ahead
+                sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
+                if (getYCoord() == 6 && sq != null && !sq.isPiecePlaced()) {
+                    //System.out.println("Potential move pawn to two spaces ahead has space to move");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
+                } else {
+                    //System.out.println("Potential move cannot be done - piece on square two spaces forward");
+                }
+
+                // if opponents piece is diagonal left
+                sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+                if (sq != null && sq.isPiecePlaced()) {
+                    //System.out.println("Potential move has a piece to take diagonal forward-left");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+                } else {
+                    //System.out.println("Potential move cannot be done - no piece to take on square forward-left");
+                }
+
+                // if opponents piece is diagonal right
+                sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
+                if (sq != null && sq.isPiecePlaced()) {
+                    //System.out.println("Potential move has a piece to take diagonal forward-left");
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
+                } else {
+                    //System.out.println("Potential move cannot be done - no piece to take on square forward-left");
+                }
+
+                // is pawn blocked either two squares in front or one square in front?
+
+                // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
+
+                return possibleMovesList;
+            }
         }
         return null;
     }

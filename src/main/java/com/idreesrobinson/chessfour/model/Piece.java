@@ -4,6 +4,7 @@ import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Piece extends ImageView {
@@ -11,8 +12,6 @@ public class Piece extends ImageView {
     final protected String colour;
     private int posX;
     private int poxY;
-    private int X_COORDINATE;
-    private int Y_COORDINATE;
 
     public Piece(String colour, int posX, int posY, String piece_type) {
         this.colour = colour;
@@ -25,7 +24,6 @@ public class Piece extends ImageView {
     public Node getStyleableNode() {
         return super.getStyleableNode();
     }
-
 
     public void setPiece(Image image) {
         this.setImage(image);
@@ -42,21 +40,8 @@ public class Piece extends ImageView {
 
     @Override
     public String toString() {
-        return PIECE_TYPE;
+        return getName();
     }
-
-
-    public Piece setXCoord(int x) {
-        this.posX = x;
-        return this;
-    }
-
-    public Piece setYCoord(int y) {
-        this.poxY = y;
-        return this;
-    }
-
-
 
     public int getXCoord() {
         return posX;
@@ -71,7 +56,7 @@ public class Piece extends ImageView {
     }
 
     public List<String> getPossibleMoves() {
-        return null;
+        return new ArrayList<>();
     }
 
     public String getName() {
@@ -81,8 +66,11 @@ public class Piece extends ImageView {
     }
 
     public String getLocation() {
-        var loc = chessUtil.convertToChessCoordinates(this.posX, this.poxY);
-        //System.out.println("Attempted to get piece location : " + loc);
-        return loc;
+        return chessUtil.convertToChessCoordinates(this.posX, this.poxY);
+    }
+
+    public void moveToSquare(int posX, int posY) {
+        this.posX = posX;
+        this.poxY = posY;
     }
 }

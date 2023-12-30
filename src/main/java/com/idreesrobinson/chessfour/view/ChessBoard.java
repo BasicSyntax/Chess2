@@ -8,7 +8,7 @@ import javafx.scene.paint.Color;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.idreesrobinson.chessfour.view.Square.generateSquareNameFromCoordinates;
+import static com.idreesrobinson.chessfour.model.Square.generateSquareNameFromCoordinates;
 
 public class ChessBoard {
 
@@ -30,8 +30,7 @@ public class ChessBoard {
     private void makeBoard(GridPane chessBoard) {
         for (int i = 0; i < 8; i++) { // for (int i = 7; i > 0; i--) { // for reverse
             for (int j = 0; j < 8; j++) { // for (int j = 7; j > 0; j--) { // for reverse
-                String squareName = generateSquareNameFromCoordinates(i, j);
-                Square square = new Square(i, j, squareName);
+                Square square = new Square(i, j);
                 //square.setName("Square" + i + j);
                 square.setPrefHeight(65);
                 square.setPrefWidth(65);
@@ -45,11 +44,11 @@ public class ChessBoard {
                     setSquareToLightColour(square);
                 }
 
-                //chessBoard.add(square, 8 - i, 8 - j, 1, 1);
+                var squareName = generateSquareNameFromCoordinates(i, j);
                 squares.put(squareName, square);
             }
         }
-        System.out.println(squares);
+        //System.out.println(squares);
         //addPieces();
         setChessBoardWhiteOnBottom();
        // setChessBoardBlackOnBottom();
@@ -83,7 +82,6 @@ public class ChessBoard {
     }
 
     private void addPiece(Square square, Piece piece) {
-        square.getChildren().add(piece);
         square.addPiece(piece);
     }
 
@@ -92,11 +90,8 @@ public class ChessBoard {
         Square sq = null;
         for (Map.Entry<String, Square> square : squares.entrySet()) {
             sq = square.getValue();
-            //System.out.println(square.getKey() + "/" + sq);
-            //}
-            //for (var sq : squares) {
 
-            // black pieces first
+            // placing black pieces first
             var colour = "white";
             if (sq.getY() == 0) {
                 if (sq.getX() == 0 || sq.getX() == 7) addPiece(sq, new Rook(colour, sq.getX(), sq.getY()));
@@ -107,7 +102,7 @@ public class ChessBoard {
             }
             if (sq.getY() == 1) addPiece(sq, new Pawn(colour, sq.getX(), sq.getY()));
 
-            // white pieces now
+            // placing white pieces next
             colour = "black";
             if (sq.getY() == 6) addPiece(sq, new Pawn(colour, sq.getX(), sq.getY()));
 
