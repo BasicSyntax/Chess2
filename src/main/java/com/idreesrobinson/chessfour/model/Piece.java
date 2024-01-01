@@ -4,10 +4,9 @@ import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class Piece extends ImageView {
+public abstract class Piece extends ImageView {
     final protected String PIECE_TYPE;
     final protected String colour;
     private int posX;
@@ -55,9 +54,7 @@ public class Piece extends ImageView {
         return this.colour;
     }
 
-    public List<String> getPossibleMoves() {
-        return new ArrayList<>();
-    }
+    public abstract List<String> getPossibleMoves();
 
     public String getName() {
         return getType()
@@ -73,4 +70,6 @@ public class Piece extends ImageView {
         this.posX = posX;
         this.poxY = posY;
     }
+
+    public abstract char getNotation();
 }

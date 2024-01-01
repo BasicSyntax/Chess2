@@ -1,7 +1,5 @@
 package com.idreesrobinson.chessfour.model;
 
-import com.idreesrobinson.chessfour.model.Piece;
-import com.idreesrobinson.chessfour.model.chessUtil;
 import javafx.scene.layout.StackPane;
 
 public class Square extends StackPane {
@@ -10,7 +8,7 @@ public class Square extends StackPane {
     final private int Y_COORDINATE;
     final private String NOTATION_BASED_SQUARE_NAME;
 
-    private boolean containsPiece = false;
+    private boolean isOccupiedByPiece = false;
     private String nameOfPiecePlaced = "No piece placed";
 
     public Square(int x, int y) {
@@ -24,32 +22,28 @@ public class Square extends StackPane {
     }
 
 
-    public boolean isPiecePlaced() {
-        return containsPiece;
+    public boolean isOccupiedByPiece() {
+        if(isOccupiedByPiece) return true;
+        return false;
     }
 
     public void addPiece(Piece piece) {
-        //System.out.println("adding " + piece.getName());
         this.getChildren().add(piece);
-        this.containsPiece = true;
+        this.isOccupiedByPiece = true;
         this.nameOfPiecePlaced = piece.getName();
         piece.moveToSquare(this.getX(), this.getY());
-        //System.out.println("added " + getPlacedPieceName() + " to position " + this.getName());
 
     }
 
     public void removePiece() {
-        //System.out.println("removing " + getPlacedPieceName() + " from " + this);
         this.getChildren().remove(0);
-        this.containsPiece = false;
+        this.isOccupiedByPiece = false;
         this.nameOfPiecePlaced = "No piece placed";
-
-        // remove the piece off the board ...
     }
 
     @Override
     public String toString() {
-        return "Square " + getName();// + (isPiecePlaced() ? " has the " + nameOfPiecePlaced + " placed on it" : "");
+        return "Square " + getName();
     }
 
     public String getPlacedPieceName() {

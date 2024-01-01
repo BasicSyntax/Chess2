@@ -24,7 +24,8 @@ public class ViewController {
             System.out.println("The game has concluded, nothing to continue");
             return;
         }
-        if (clickedPiece.getType().equals("Pawn")) {
+        var pieceName = clickedPiece.getType();
+        if (pieceName.equals("Pawn") || pieceName.equals("Knight")) {
             GameEffects.highlightClickedPiece(clickedPiece);
             highlightMoveableSquares(clickedPiece);
         }
@@ -36,16 +37,20 @@ public class ViewController {
         if (possibleMoves != null) {
             for (var pm : possibleMoves) {
                 var sq = ChessBoard.getSquare(pm);
-                if (!sq.isPiecePlaced()) {
-                    GameEffects.highlightSquareMovement(sq);
-                } else if(sq.isPiecePlaced()){
+                if (sq.isOccupiedByPiece()) {
                     // BUG : may not have children causing IOOB
-                    Piece piece = (Piece) sq.getChildren().get(0);
-                    if (piece.getColour().equals(clickedPiece.getColour())) {
-                        GameEffects.highlightSquareDefend(sq);
-                    } else {
-                        GameEffects.highlightSquareAttack(sq);
-                    }
+                    // the isOccupiedByPiece is being modified somehow after some Knight moves
+                    var checkIfPieceIsPresent = sq.getChildren().stream().findFirst();
+                    checkIfPieceIsPresent.ifPresent(p -> {
+                        Piece piece = (Piece) p;
+                        if (piece.getColour().equals(clickedPiece.getColour())) {
+                            GameEffects.highlightSquareDefend(sq);
+                        } else {
+                            GameEffects.highlightSquareAttack(sq);
+                        }
+                    });
+                } else {
+                    GameEffects.highlightSquareMovement(sq);
                 }
             }
         }
@@ -57,8 +62,11 @@ public class ViewController {
     }
 
     public static void deselectPiece(Piece clickedPiece) {
-        if (clickedPiece != null
-                && clickedPiece.getType().equals("Pawn")) {
+        if (clickedPiece == null) {
+            return;
+        }
+        var pieceName = clickedPiece.getType();
+        if (pieceName.equals("Pawn") || pieceName.equals("Knight")) {
             GameEffects.unhighlightClickedPiece(clickedPiece);
         }
     }

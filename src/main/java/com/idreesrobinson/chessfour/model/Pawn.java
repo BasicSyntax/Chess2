@@ -15,7 +15,7 @@ public class Pawn extends Piece {
         setImage();
     }
 
-
+    @Override
     public List<String> getPossibleMoves() {
         var possibleMovesList = new ArrayList<String>();
         if (Objects.equals(this.colour, "white")) {
@@ -32,7 +32,7 @@ public class Pawn extends Piece {
 
                 // if no piece is placed one space ahead
                 var sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
-                if (sq != null && !sq.isPiecePlaced()) {
+                if (sq != null && !sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn one space forward has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
                 } else {
@@ -41,7 +41,7 @@ public class Pawn extends Piece {
 
                 // if piece is on row 1 and no piece is placed two spaces ahead
                 sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
-                if (getYCoord() == 1 && sq != null && !sq.isPiecePlaced()) {
+                if (getYCoord() == 1 && sq != null && !sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn to two spaces ahead has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
                 } else {
@@ -50,7 +50,7 @@ public class Pawn extends Piece {
 
                 // if opponents piece is diagonal left
                 sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
-                if (sq != null && sq.isPiecePlaced()) {
+                if (sq != null && sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move has a piece to take diagonal forward-left");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
                 } else {
@@ -59,7 +59,7 @@ public class Pawn extends Piece {
 
                 // if opponents piece is diagonal right
                 sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
-                if (sq != null && sq.isPiecePlaced()) {
+                if (sq != null && sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move has a piece to take diagonal forward-left");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
                 } else {
@@ -72,7 +72,7 @@ public class Pawn extends Piece {
 
                 return possibleMovesList;
             }
-        } else if (Objects.equals(this.colour, "black")){
+        } else if (Objects.equals(this.colour, "black")) {
             while (getXCoord() >= 0 && getXCoord() <= 8 && getYCoord() >= 0 && getYCoord() <= 8) {
 
                 // is pawn on starting pos? then check two moves ahead
@@ -86,7 +86,7 @@ public class Pawn extends Piece {
 
                 // if no piece is placed one space ahead
                 var sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
-                if (sq != null && !sq.isPiecePlaced()) {
+                if (sq != null && !sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn one space forward has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForward));
                 } else {
@@ -95,7 +95,7 @@ public class Pawn extends Piece {
 
                 // if piece is on row 1 and no piece is placed two spaces ahead
                 sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
-                if (getYCoord() == 6 && sq != null && !sq.isPiecePlaced()) {
+                if (getYCoord() == 6 && sq != null && !sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn to two spaces ahead has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
                 } else {
@@ -104,7 +104,7 @@ public class Pawn extends Piece {
 
                 // if opponents piece is diagonal left
                 sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
-                if (sq != null && sq.isPiecePlaced()) {
+                if (sq != null && sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move has a piece to take diagonal forward-left");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
                 } else {
@@ -113,7 +113,7 @@ public class Pawn extends Piece {
 
                 // if opponents piece is diagonal right
                 sq = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
-                if (sq != null && sq.isPiecePlaced()) {
+                if (sq != null && sq.isOccupiedByPiece()) {
                     //System.out.println("Potential move has a piece to take diagonal forward-left");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
                 } else {
@@ -128,5 +128,10 @@ public class Pawn extends Piece {
             }
         }
         return null;
+    }
+
+    @Override
+    public char getNotation() {
+        return (char) (104 - getXCoord());
     }
 }

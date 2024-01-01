@@ -25,35 +25,18 @@ public class GameEffects {
     }
 
     public static void highlightSquareMovement(Square square) {
-        Glow glow = new Glow();
-        glow.setLevel(0.3);
-        square.setEffect(glow);
-        square.setBorder(new Border(
-                new BorderStroke(Color.BLACK,
-                        BorderStrokeStyle.SOLID,
-                        CornerRadii.EMPTY,
-                        new BorderWidths(1.2))));
-
-        ChessBoard.setSquareToLightColour(square);
-        square.setBackground(new Background(new BackgroundFill(colourCanMakeMove, CornerRadii.EMPTY, Insets.EMPTY)));
+        baseHighlight(colourCanMakeMove, square);
     }
 
     public static void highlightSquareDefend(Square square) {
-        Glow glow = new Glow();
-        glow.setLevel(0.3);
-        square.setEffect(glow);
-        square.setBorder(new Border(
-                new BorderStroke(Color.BLACK,
-                        BorderStrokeStyle.SOLID,
-                        CornerRadii.EMPTY,
-                        new BorderWidths(1.2))));
-
-        ChessBoard.setSquareToLightColour(square);
-        square.setBackground(new Background(new BackgroundFill(colourCanDefendPiece, CornerRadii.EMPTY, Insets.EMPTY)));
-
+        baseHighlight(colourCanDefendPiece, square);
     }
 
     public static void highlightSquareAttack(Square square) {
+        baseHighlight(colourCanTakePiece, square);
+    }
+
+    private static void baseHighlight(Color colour, Square square){
         Glow glow = new Glow();
         glow.setLevel(0.3);
         square.setEffect(glow);
@@ -64,13 +47,11 @@ public class GameEffects {
                         new BorderWidths(1.2))));
 
         ChessBoard.setSquareToLightColour(square);
-        square.setBackground(new Background(new BackgroundFill(colourCanTakePiece, CornerRadii.EMPTY, Insets.EMPTY)));
+        square.setBackground(new Background(new BackgroundFill(colour, CornerRadii.EMPTY, Insets.EMPTY)));
 
     }
-
     public static void unhighlightClickedPiece(Piece clickedPiece) {
         if (clickedPiece == null) {
-            //System.out.println("Attempted to unhighlight a null piece");
             return;
         }
         clickedPiece.setEffect(null);
@@ -85,21 +66,9 @@ public class GameEffects {
 
     private static void unhighlightSquare(Square sq) {
         if (sq == null) {
-            //System.out.println("Attempted to unhighlight a null square");
             return;
         }
         sq.setEffect(new Glow(0));
-
-        /*
-        System.out.println("Checking that the square \""
-                + sq
-                + " on ("
-                + sq.getX()
-                + ", "
-                + sq.getY()
-                + "), should be on "
-                + ((sq.getX() + sq.getY()) % 2 == 0 ? "a dark square" : "a light square"));
-         */
         if ((sq.getX() + sq.getY()) % 2 == 0)
             ChessBoard.setSquareToDarkColour(sq);
         else
