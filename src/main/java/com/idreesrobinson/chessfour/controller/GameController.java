@@ -37,10 +37,10 @@ public class GameController {
         changePlayer();
     }
 
-    private static void takePiece(Piece attackingPiece, Piece pieceBeingTaken) {
+    private static boolean takePiece(Piece attackingPiece, Piece pieceBeingTaken) {
         if (pieceBeingTaken.getType().equals("King")) {
             System.out.println("ILLEGAL MOVE : cannot take a king ....how did you get to this position? please report his as a bug at basicsyntax.co.uk/OpenChess/Bugs !");
-            return;
+            return false;
         }
         System.out.println("Taking piece "
                 + pieceBeingTaken
@@ -55,6 +55,7 @@ public class GameController {
         newSquare.removePiece();
         newSquare.addPiece(attackingPiece);
         changePlayer();
+        return true;
     }
 
     public static void resetClick() {
@@ -130,16 +131,25 @@ public class GameController {
                         && previouslyClickedPiece.getColour().equals(currentPlayerColour)) {
                     for (var sq : previouslyClickedPiece.getPossibleMoves()) {
                         if (sq.equals(clickedPiece.getLocation())) {
-                            System.out.println(currentPlayerColour
-                                    + " takes piece "
-                                    + clickedPiece.getName()
-                                    + " with "
-                                    + previouslyClickedPiece.getName()
-                                    + ", Algebraic notation : "
-                                    + previouslyClickedPiece.getNotation()
-                                    + "x"
-                                    + clickedPiece.getNotation());
-                            takePiece(previouslyClickedPiece, clickedPiece);
+                            if (takePiece(previouslyClickedPiece, clickedPiece)) {
+                                System.out.println(currentPlayerColour
+                                        + " takes piece "
+                                        + clickedPiece.getName()
+                                        + " with "
+                                        + previouslyClickedPiece.getName()
+                                        + ", Algebraic notation : "
+                                        + previouslyClickedPiece.getNotation()
+                                        + "x"
+                                        + clickedPiece.getNotation());
+                            } else {
+                                System.out.println(currentPlayerColour
+                                        + " cannot take piece "
+                                        + clickedPiece.getName()
+                                        + " with "
+                                        + previouslyClickedPiece.getName());
+                                System.out.println("There may be multiple reasons why this cannot happen... check, checkmate, pinned piece, attempting to take a king");
+                                return;
+                            }
                         }
                     }
                 }

@@ -25,10 +25,13 @@ public class ViewController {
             return;
         }
         var pieceName = clickedPiece.getType();
-        if (pieceName.equals("Pawn") || pieceName.equals("Knight")) {
+//        if (pieceName.equals("Pawn")
+//                || pieceName.equals("Knight")
+//                || pieceName.equals("Rook")
+//        ) {
             GameEffects.highlightClickedPiece(clickedPiece);
             highlightMoveableSquares(clickedPiece);
-        }
+//        }
     }
 
     public static void highlightMoveableSquares(Piece clickedPiece) {
@@ -37,7 +40,8 @@ public class ViewController {
         if (possibleMoves != null) {
             for (var pm : possibleMoves) {
                 var sq = ChessBoard.getSquare(pm);
-                if (sq.isOccupiedByPiece()) {
+                if (sq != null
+                        && sq.isOccupiedByPiece()) {
                     // BUG : may not have children causing IOOB
                     // the isOccupiedByPiece is being modified somehow after some Knight moves
                     var checkIfPieceIsPresent = sq.getChildren().stream().findFirst();
@@ -66,9 +70,12 @@ public class ViewController {
             return;
         }
         var pieceName = clickedPiece.getType();
-        if (pieceName.equals("Pawn") || pieceName.equals("Knight")) {
+//        if (pieceName.equals("Pawn")
+//                || pieceName.equals("Knight")
+//                || pieceName.equals("Rook")
+//        ) {
             GameEffects.unhighlightClickedPiece(clickedPiece);
-        }
+//        }
     }
 
     public void initialize() {
