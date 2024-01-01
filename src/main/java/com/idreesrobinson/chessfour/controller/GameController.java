@@ -87,56 +87,25 @@ public class GameController {
                 switch (target) {
                     case Piece p -> {
                         clickedPiece = p;
-
-                        // clicked on current players pieces
-                        if (clickedPiece.getColour().equals(currentPlayerColour)) {
-                            ViewController.processClickedPiece(previouslyClickedPiece, clickedPiece, gameState);
-                            break;
-                            // clicked on opponents pieces
-                        } else if (previouslyClickedPiece != null
-                                && previouslyClickedPiece.getColour().equals(currentPlayerColour)) {
-                            for (var sq : previouslyClickedPiece.getPossibleMoves()) {
-                                if (sq.equals(clickedPiece.getLocation())) {
-                                    System.out.println(currentPlayerColour
-                                            + " takes piece "
-                                            + clickedPiece.getName()
-                                            + " with "
-                                            + previouslyClickedPiece.getName()
-                                            + ", Algebraic notation : "
-                                            + previouslyClickedPiece.getNotation()
-                                            + "x"
-                                            + clickedPiece.getNotation());
-                                    takePiece(previouslyClickedPiece, clickedPiece);
-                                    break;
-                                }
-                            }
-                        }
-                        ViewController.deselectPiece(clickedPiece);
-                        resetClick();
+                        processPieceBeingClicked();
                     }
 
                     case Square s -> {
 
                         // return if clicked on square without a piece
                         if (s.isOccupiedByPiece()) {
-                                // clicked on a square with a piece
-                                // BUG : may not have children causing IOOB
-                                // the isOccupiedByPiece is being modified somehow after some Knight moves
-                                var checkIfPieceIsPresent = s.getChildren().stream().findFirst();
-                                checkIfPieceIsPresent.ifPresent(p -> {
-                                    clickedPiece = (Piece) p;
-                                    if (clickedPiece.getColour().equals(currentPlayerColour))
-                                        ViewController.processClickedPiece(previouslyClickedPiece, clickedPiece, gameState);
-                                });
+                            var checkIfPieceIsPresent = s.getChildren().stream().findFirst();
+                            checkIfPieceIsPresent.ifPresent(node -> {
+                                clickedPiece = (Piece) node;
+                                processPieceBeingClicked();
+                            });
                         } else {
 
                             // if legal move then move piece to square
                             if (previouslyClickedPiece != null) {
                                 for (var sq : previouslyClickedPiece.getPossibleMoves()) {
-                                    System.out.println("Checking if " + sq + " is on the same square as " + s.getName());
                                     if (sq.equals(s.getName())) {
                                         movePiece(previouslyClickedPiece, s);
-                                        break;
                                     }
                                 }
                             }
@@ -149,6 +118,33 @@ public class GameController {
                 }
 
 
+            }
+
+            private void processPieceBeingClicked() {
+                if (clickedPiece != null
+                        && clickedPiece.getColour().equals(currentPlayerColour)) {
+                    ViewController.processClickedPiece(previouslyClickedPiece, clickedPiece, gameState);
+                    return;
+                    // clicked on opponents pieces
+                } else if (previouslyClickedPiece != null
+                        && previouslyClickedPiece.getColour().equals(currentPlayerColour)) {
+                    for (var sq : previouslyClickedPiece.getPossibleMoves()) {
+                        if (sq.equals(clickedPiece.getLocation())) {
+                            System.out.println(currentPlayerColour
+                                    + " takes piece "
+                                    + clickedPiece.getName()
+                                    + " with "
+                                    + previouslyClickedPiece.getName()
+                                    + ", Algebraic notation : "
+                                    + previouslyClickedPiece.getNotation()
+                                    + "x"
+                                    + clickedPiece.getNotation());
+                            takePiece(previouslyClickedPiece, clickedPiece);
+                        }
+                    }
+                }
+                ViewController.deselectPiece(clickedPiece);
+                resetClick();
             }
         });
     }
