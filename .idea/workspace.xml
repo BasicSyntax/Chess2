@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="fixed pieces being able to move when not the current players turn">
+    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="added rook movement">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -269,7 +269,14 @@
       <option name="project" value="LOCAL" />
       <updated>1704148478553</updated>
     </task>
-    <option name="localTasksCounter" value="17" />
+    <task id="LOCAL-00017" summary="added rook movement">
+      <created>1704150585682</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1704150585682</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -297,6 +304,7 @@
     <MESSAGE value="fixed issue where pawn moves two spaces forward a piece is one space in front" />
     <MESSAGE value="fixed black pawn issue where pawn moves two spaces forward a piece is one space in front" />
     <MESSAGE value="fixed pieces being able to move when not the current players turn" />
-    <option name="LAST_COMMIT_MESSAGE" value="fixed pieces being able to move when not the current players turn" />
+    <MESSAGE value="added rook movement" />
+    <option name="LAST_COMMIT_MESSAGE" value="added rook movement" />
   </component>
 </project>
