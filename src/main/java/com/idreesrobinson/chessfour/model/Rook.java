@@ -21,29 +21,29 @@ public class Rook extends Piece {
         // check horizontal moves along the X axis
         // both positive and negative motion
         int i = 1;
-        int modifiedXCoord = getXCoord() + i;
+        int modifiedXCoord = 1;
         while (modifiedXCoord >= 0 && modifiedXCoord < 8) {
-            var checkSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(modifiedXCoord, getYCoord()));
+            modifiedXCoord = getXCoord() + i;
+            String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, getYCoord());
+            var checkSquare = ChessBoard.getSquare(squareKey);
+            possibleMovesList.add(squareKey);
             if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
-                possibleMovesList.add(generateSquareNameFromCoordinates(modifiedXCoord, getYCoord()));
                 break;
             }
-            possibleMovesList.add(generateSquareNameFromCoordinates(modifiedXCoord, getYCoord()));
             i++;
-            modifiedXCoord = getXCoord() + i;
         }
 
         i = 1;
         modifiedXCoord = getXCoord() - i;
         while (modifiedXCoord >= 0 && modifiedXCoord < 8) {
-            var checkSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(modifiedXCoord, getYCoord()));
+            modifiedXCoord = getXCoord() - i;
+            String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, getYCoord());
+            var checkSquare = ChessBoard.getSquare(squareKey);
+            possibleMovesList.add(squareKey);
             if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
-                possibleMovesList.add(generateSquareNameFromCoordinates(modifiedXCoord, getYCoord()));
                 break;
             }
-            possibleMovesList.add(generateSquareNameFromCoordinates(modifiedXCoord, getYCoord()));
             i++;
-            modifiedXCoord = getXCoord() - i;
         }
 
         // check horizontal moves along the Y axis
@@ -51,27 +51,27 @@ public class Rook extends Piece {
         i = 1;
         int modifiedYCoord = getYCoord() + i;
         while (modifiedYCoord >= 0 && modifiedYCoord < 8) {
-            var checkSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord));
+            modifiedYCoord = getYCoord() + i;
+            String squareKey = generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord);
+            var checkSquare = ChessBoard.getSquare(squareKey);
+            possibleMovesList.add(squareKey);
             if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
-                possibleMovesList.add(generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord));
                 break;
             }
-            possibleMovesList.add(generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord));
             i++;
-            modifiedYCoord = getYCoord() + i;
         }
 
         i = 1;
         modifiedYCoord = getYCoord() - i;
         while (modifiedYCoord >= 0 && modifiedYCoord < 8) {
-            var checkSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord));
+            modifiedYCoord = getYCoord() - i;
+            String squareKey = generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord);
+            var checkSquare = ChessBoard.getSquare(squareKey);
+            possibleMovesList.add(squareKey);
             if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
-                possibleMovesList.add(generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord));
                 break;
             }
-            possibleMovesList.add(generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord));
             i++;
-            modifiedYCoord = getYCoord() - i;
         }
 
         return possibleMovesList;

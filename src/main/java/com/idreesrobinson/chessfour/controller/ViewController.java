@@ -40,8 +40,10 @@ public class ViewController {
         if (possibleMoves != null) {
             for (var pm : possibleMoves) {
                 var sq = ChessBoard.getSquare(pm);
-                if (sq != null
-                        && sq.isOccupiedByPiece()) {
+
+                if(sq == null){continue;}
+
+                if(sq.isOccupiedByPiece()) {
                     // BUG : may not have children causing IOOB
                     // the isOccupiedByPiece is being modified somehow after some Knight moves
                     var checkIfPieceIsPresent = sq.getChildren().stream().findFirst();

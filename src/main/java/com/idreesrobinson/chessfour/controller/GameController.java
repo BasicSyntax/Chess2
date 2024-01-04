@@ -140,7 +140,7 @@ public class GameController {
                                         + ", Algebraic notation : "
                                         + previouslyClickedPiece.getNotation()
                                         + "x"
-                                        + clickedPiece.getNotation());
+                                        + clickedPiece.getLocation());
                             } else {
                                 System.out.println(currentPlayerColour
                                         + " cannot take piece "
