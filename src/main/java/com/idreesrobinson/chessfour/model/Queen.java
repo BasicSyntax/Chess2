@@ -31,8 +31,11 @@ public class Queen extends Piece {
             modifiedYCoord = getYCoord() + i;
             String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, modifiedYCoord);
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -50,8 +53,11 @@ public class Queen extends Piece {
             modifiedYCoord = getYCoord() - i;
             String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, modifiedYCoord);
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -69,8 +75,11 @@ public class Queen extends Piece {
             modifiedYCoord = getYCoord() + i;
             String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, modifiedYCoord);
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -88,8 +97,11 @@ public class Queen extends Piece {
             modifiedYCoord = getYCoord() - i;
             String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, modifiedYCoord);
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -104,8 +116,11 @@ public class Queen extends Piece {
             modifiedXCoord = getXCoord() + i;
             String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, getYCoord());
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -117,8 +132,11 @@ public class Queen extends Piece {
             modifiedXCoord = getXCoord() - i;
             String squareKey = generateSquareNameFromCoordinates(modifiedXCoord, getYCoord());
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -132,8 +150,11 @@ public class Queen extends Piece {
             modifiedYCoord = getYCoord() + i;
             String squareKey = generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord);
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
@@ -145,8 +166,11 @@ public class Queen extends Piece {
             modifiedYCoord = getYCoord() - i;
             String squareKey = generateSquareNameFromCoordinates(getXCoord(), modifiedYCoord);
             var checkSquare = ChessBoard.getSquare(squareKey);
+            if (checkSquare == null) {
+                break;
+            }
             possibleMovesList.add(squareKey);
-            if (checkSquare == null || checkSquare.isOccupiedByPiece()) {
+            if (checkSquare.isOccupiedByPiece()) {
                 break;
             }
             i++;
