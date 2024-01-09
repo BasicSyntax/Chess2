@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="workspace update">
+    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="nullcheck incorrectly placed">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/idreesrobinson/chessfour/model/Pawn.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/idreesrobinson/chessfour/model/Pawn.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/idreesrobinson/chessfour/model/chessUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/idreesrobinson/chessfour/model/chessUtil.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,7 +23,13 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="MIXED" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;history&quot;: [
@@ -283,7 +291,35 @@
       <option name="project" value="LOCAL" />
       <updated>1704330958019</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="implemented queen movement">
+      <created>1704441392615</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1704441392615</updated>
+    </task>
+    <task id="LOCAL-00020" summary="nullcheck incorrectly placed">
+      <created>1704548642791</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1704548642791</updated>
+    </task>
+    <task id="LOCAL-00021" summary="nullcheck incorrectly placed">
+      <created>1704548660674</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1704548660674</updated>
+    </task>
+    <task id="LOCAL-00022" summary="implmented king movement">
+      <created>1704548785526</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1704548785526</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -313,6 +349,9 @@
     <MESSAGE value="fixed pieces being able to move when not the current players turn" />
     <MESSAGE value="added rook movement" />
     <MESSAGE value="workspace update" />
-    <option name="LAST_COMMIT_MESSAGE" value="workspace update" />
+    <MESSAGE value="implemented queen movement" />
+    <MESSAGE value="nullcheck incorrectly placed" />
+    <MESSAGE value="implemented king movement" />
+    <option name="LAST_COMMIT_MESSAGE" value="implemented king movement" />
   </component>
 </project>

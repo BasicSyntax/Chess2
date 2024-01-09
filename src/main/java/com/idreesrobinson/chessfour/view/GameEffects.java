@@ -50,6 +50,7 @@ public class GameEffects {
         square.setBackground(new Background(new BackgroundFill(colour, CornerRadii.EMPTY, Insets.EMPTY)));
 
     }
+
     public static void unhighlightClickedPiece(Piece clickedPiece) {
         if (clickedPiece == null) {
             return;

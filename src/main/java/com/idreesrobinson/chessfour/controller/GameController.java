@@ -1,5 +1,6 @@
 package com.idreesrobinson.chessfour.controller;
 
+import com.idreesrobinson.chessfour.model.ChessUtil;
 import com.idreesrobinson.chessfour.model.Piece;
 import com.idreesrobinson.chessfour.model.Square;
 import com.idreesrobinson.chessfour.view.ChessBoard;
@@ -52,7 +53,11 @@ public class GameController {
         Square newSquare = (Square) pieceBeingTaken.getParent();
 
         previousSquare.removePiece();
-        newSquare.removePiece();
+        if (attackingPiece.getType().equals("Pawn") && ChessUtil.isEnPassantPossible()) {
+
+        } else {
+            newSquare.removePiece();
+        }
         newSquare.addPiece(attackingPiece);
         changePlayer();
         return true;
@@ -112,6 +117,7 @@ public class GameController {
                             }
                             // action occurred, reset clicks
                             ViewController.deselectPiece(clickedPiece);
+                            ChessUtil.endOfTurn();
                             resetClick();
                         }
                     }

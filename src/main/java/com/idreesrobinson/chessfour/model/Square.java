@@ -18,7 +18,7 @@ public class Square extends StackPane {
     }
 
     public static String generateSquareNameFromCoordinates(int x, int y) {
-        return chessUtil.convertToChessCoordinates(x, y);
+        return ChessUtil.convertToChessCoordinates(x, y);
     }
 
 
