@@ -50,6 +50,7 @@ public class Pawn extends Piece {
                         && !sqTwoSpacesInFront.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn to two spaces ahead has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
+                    ChessUtil.flagNextForEnPassant(sqTwoSpacesInFront, sqOneInFront);
                 } else {
                     //System.out.println("Potential move cannot be done - piece on square two spaces forward");
                 }
@@ -75,6 +76,20 @@ public class Pawn extends Piece {
                 // is pawn blocked either two squares in front or one square in front?
 
                 // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
+                if (sqDirectlyDiagonalLeft != null
+                        && sqDirectlyDiagonalRight != null
+                        && ChessUtil.isEnPassantPossible()) {
+                    var enPassantSquare = ChessUtil.getEnPassantSquare();
+                    if (sqDirectlyDiagonalLeft.equals(enPassantSquare)) {
+                        possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+
+                    }
+                    if (sqDirectlyDiagonalRight.equals(enPassantSquare)) {
+                        possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
+
+                        
+                    }
+                }
 
                 return possibleMovesList;
             }
@@ -134,13 +149,15 @@ public class Pawn extends Piece {
                 // is pawn blocked either two squares in front or one square in front?
 
                 // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
-                if(ChessUtil.isEnPassantPossible()){
+                if (sqDirectlyDiagonalLeft != null
+                        && sqDirectlyDiagonalRight != null
+                        && ChessUtil.isEnPassantPossible()) {
                     var enPassantSquare = ChessUtil.getEnPassantSquare();
-                    if(sqDirectlyDiagonalLeft.equals(enPassantSquare)){
+                    if (sqDirectlyDiagonalLeft.equals(enPassantSquare)) {
                         possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
 
                     }
-                    if(sqDirectlyDiagonalRight.equals(enPassantSquare)){
+                    if (sqDirectlyDiagonalRight.equals(enPassantSquare)) {
                         possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
 
                     }
