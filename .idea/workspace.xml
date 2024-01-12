@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="workspace update">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/com.basicsyntax.userinterface/src/com/basicsyntax/userinterface/ChessBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/com.basicsyntax.userinterface/src/com/basicsyntax/userinterface/ChessBoard.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,6 +140,8 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.com.basicsyntax.viewcontroller.Main" />
         <item itemvalue="Application.com.basicsyntax.viewcontroller.Main" />
         <item itemvalue="Application.Main" />
       </list>
