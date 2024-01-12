@@ -1,5 +1,6 @@
 package com.idreesrobinson.chessfour.controller;
 
+import com.idreesrobinson.chessfour.model.ChessUtil;
 import com.idreesrobinson.chessfour.model.Piece;
 import com.idreesrobinson.chessfour.model.Square;
 import com.idreesrobinson.chessfour.view.ChessBoard;
@@ -7,6 +8,8 @@ import javafx.event.EventHandler;
 import javafx.event.EventTarget;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+
+import static com.idreesrobinson.chessfour.model.Square.generateSquareNameFromCoordinates;
 
 public class GameController {
 
@@ -25,15 +28,57 @@ public class GameController {
         addEventHandlers(cb.chessBoard);
     }
 
-    private static void movePiece(Piece previouslyClickedPiece, Square newSquare) {
-        System.out.println("Moving piece "
-                + previouslyClickedPiece
-                + " to "
-                + newSquare);
-        Square previousSquare = (Square) previouslyClickedPiece.getParent();
+    private static void movePiece(Piece movingPiece, Square newSquare) {
+        Square previousSquare;
 
+        // if en passant may be possible
+        if (movingPiece.getType().equals("Pawn") && ChessUtil.isEnPassantPossible()) {
+
+            // only process en passant if the attacking piece is adjacent to the opponents pawn
+
+            //get Y coord from square
+            var yCoordinate = movingPiece.getYCoord();
+            //get X coord from moving piece
+            var xCoordinate = newSquare.getY();
+            if ((xCoordinate == 2
+                            && currentPlayerColour.equals("Black"))
+                            || (xCoordinate == 7
+                            && currentPlayerColour.equals("White"))) {
+
+                var adjacentSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordinate, yCoordinate));
+
+                var checkIfPieceIsPresent = adjacentSquare.getChildren().stream().findFirst();
+
+                checkIfPieceIsPresent.ifPresent(p -> {
+                    System.out.println("Taking piece "
+                            + p
+                            + " with "
+                            + movingPiece
+                            + " with en passant");
+                });
+                adjacentSquare.removePiece();
+            } else {
+
+                // normal circumstances
+                System.out.println("Moving piece "
+                        + movingPiece
+                        + " to "
+                        + newSquare);
+                previousSquare = (Square) movingPiece.getParent();
+
+            }
+            previousSquare = (Square) movingPiece.getParent();
+        } else {
+
+            // normal circumstances
+            System.out.println("Moving piece "
+                    + movingPiece
+                    + " to "
+                    + newSquare);
+            previousSquare = (Square) movingPiece.getParent();
+        }
         previousSquare.removePiece();
-        newSquare.addPiece(previouslyClickedPiece);
+        newSquare.addPiece(movingPiece);
         changePlayer();
     }
 
@@ -112,6 +157,7 @@ public class GameController {
                             }
                             // action occurred, reset clicks
                             ViewController.deselectPiece(clickedPiece);
+                            ChessUtil.endOfTurn();
                             resetClick();
                         }
                     }

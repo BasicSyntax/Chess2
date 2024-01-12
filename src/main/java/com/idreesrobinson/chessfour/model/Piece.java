@@ -59,11 +59,11 @@ public abstract class Piece extends ImageView {
     public String getName() {
         return getType()
                 + " "
-                + chessUtil.convertToChessCoordinates(this.posX, this.poxY);
+                + ChessUtil.convertToChessCoordinates(this.posX, this.poxY);
     }
 
     public String getLocation() {
-        return chessUtil.convertToChessCoordinates(this.posX, this.poxY);
+        return ChessUtil.convertToChessCoordinates(this.posX, this.poxY);
     }
 
     public void moveToSquare(int posX, int posY) {
