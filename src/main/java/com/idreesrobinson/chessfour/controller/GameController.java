@@ -29,7 +29,7 @@ public class GameController {
     }
 
     private static void movePiece(Piece movingPiece, Square newSquare) {
-        Square previousSquare;
+        Square squareOfMovingPiece = (Square) movingPiece.getParent();;
 
         // if en passant may be possible
         if (movingPiece.getType().equals("Pawn") && ChessUtil.isEnPassantPossible()) {
@@ -41,9 +41,9 @@ public class GameController {
             //get X coord from moving piece
             var xCoordinate = newSquare.getY();
             if ((xCoordinate == 2
-                            && currentPlayerColour.equals("Black"))
-                            || (xCoordinate == 7
-                            && currentPlayerColour.equals("White"))) {
+                    && currentPlayerColour.equals("Black"))
+                    || (xCoordinate == 7
+                    && currentPlayerColour.equals("White"))) {
 
                 var adjacentSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordinate, yCoordinate));
 
@@ -64,10 +64,7 @@ public class GameController {
                         + movingPiece
                         + " to "
                         + newSquare);
-                previousSquare = (Square) movingPiece.getParent();
-
             }
-            previousSquare = (Square) movingPiece.getParent();
         } else {
 
             // normal circumstances
@@ -75,9 +72,8 @@ public class GameController {
                     + movingPiece
                     + " to "
                     + newSquare);
-            previousSquare = (Square) movingPiece.getParent();
         }
-        previousSquare.removePiece();
+        squareOfMovingPiece.removePiece();
         newSquare.addPiece(movingPiece);
         changePlayer();
     }
