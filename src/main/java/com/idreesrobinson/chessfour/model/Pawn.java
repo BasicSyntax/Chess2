@@ -20,7 +20,7 @@ public class Pawn extends Piece {
         var possibleMovesList = new ArrayList<String>();
         if (Objects.equals(this.colour, "white")) {
 
-            while (getXCoord() >= 0 && getXCoord() <= 8 && getYCoord() >= 0 && getYCoord() <= 8) {
+            while (getXCoord() >= 1 && getXCoord() <= 8 && getYCoord() >= 1 && getYCoord() <= 8) {
                 // is pawn on starting pos? then check two moves ahead
                 int xCoordForward = (int) (getXCoord());
                 int yCoordForward = (int) (getYCoord() + 1);
@@ -50,7 +50,7 @@ public class Pawn extends Piece {
                         && !sqTwoSpacesInFront.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn to two spaces ahead has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
-                    ChessUtil.flagNextForEnPassant(sqTwoSpacesInFront, sqOneInFront);
+                    // ChessUtil.flagNextForEnPassant(sqTwoSpacesInFront, sqOneInFront); // should only flag if this move is made...
                 } else {
                     //System.out.println("Potential move cannot be done - piece on square two spaces forward");
                 }
@@ -77,24 +77,21 @@ public class Pawn extends Piece {
 
                 // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
                 if (sqDirectlyDiagonalLeft != null
-                        && sqDirectlyDiagonalRight != null
-                        && ChessUtil.isEnPassantPossible()) {
-                    var enPassantSquare = ChessUtil.getEnPassantSquare();
-                    if (sqDirectlyDiagonalLeft.equals(enPassantSquare)) {
-                        possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+                        && ChessUtil.isEnPassantPossible()
+                        && sqDirectlyDiagonalLeft.getName().equals(ChessUtil.getEnPassantSquare().getName())) {
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
 
-                    }
-                    if (sqDirectlyDiagonalRight.equals(enPassantSquare)) {
-                        possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
+                } else if (sqDirectlyDiagonalRight != null
+                        && ChessUtil.isEnPassantPossible()
+                        && sqDirectlyDiagonalRight.getName().equals(ChessUtil.getEnPassantSquare().getName())) {
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
 
-                        
-                    }
                 }
 
                 return possibleMovesList;
             }
         } else if (Objects.equals(this.colour, "black")) {
-            while (getXCoord() >= 0 && getXCoord() <= 8 && getYCoord() >= 0 && getYCoord() <= 8) {
+            while (getXCoord() >= 1 && getXCoord() <= 7 && getYCoord() >= 1 && getYCoord() <= 7) {
 
                 // is pawn on starting pos? then check two moves ahead
                 int xCoordForward = (int) (getXCoord());
@@ -123,7 +120,7 @@ public class Pawn extends Piece {
                         && !sqTwoSpacesInFront.isOccupiedByPiece()) {
                     //System.out.println("Potential move pawn to two spaces ahead has space to move");
                     possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForward, yCoordForwardStartingLeap));
-                    ChessUtil.flagNextForEnPassant(sqTwoSpacesInFront);
+                    //ChessUtil.flagNextForEnPassant(sqTwoSpacesInFront);
                 } else {
                     //System.out.println("Potential move cannot be done - piece on square two spaces forward");
                 }
@@ -149,18 +146,17 @@ public class Pawn extends Piece {
                 // is pawn blocked either two squares in front or one square in front?
 
                 // is pawn at 'en passant' square, has opponent moves a near pawn two squares the previous turn?
+                // if (sqDirectlyDiagonalLeft != null) System.out.println(sqDirectlyDiagonalLeft.getName());
+                // if (ChessUtil.isEnPassantPossible()) System.out.println(ChessUtil.getEnPassantSquare().getName());
                 if (sqDirectlyDiagonalLeft != null
-                        && sqDirectlyDiagonalRight != null
-                        && ChessUtil.isEnPassantPossible()) {
-                    var enPassantSquare = ChessUtil.getEnPassantSquare();
-                    if (sqDirectlyDiagonalLeft.equals(enPassantSquare)) {
-                        possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
+                        && ChessUtil.isEnPassantPossible()
+                        && sqDirectlyDiagonalLeft.getName().equals(ChessUtil.getEnPassantSquare().getName())) {
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardLeft, yCoordForwardLeft));
 
-                    }
-                    if (sqDirectlyDiagonalRight.equals(enPassantSquare)) {
-                        possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
-
-                    }
+                } else if (sqDirectlyDiagonalRight != null
+                        && ChessUtil.isEnPassantPossible()
+                        && sqDirectlyDiagonalRight.getName().equals(ChessUtil.getEnPassantSquare().getName())) {
+                    possibleMovesList.add(generateSquareNameFromCoordinates(xCoordForwardRight, yCoordForwardRight));
                 }
 
                 return possibleMovesList;

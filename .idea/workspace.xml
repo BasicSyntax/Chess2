@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="Updating game rules for en passant">
+    <list default="true" id="66cae53e-e4bf-430b-aab5-0fa28260db83" name="Changes" comment="updating workspace">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/idreesrobinson/chessfour/controller/GameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/idreesrobinson/chessfour/controller/GameController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -350,7 +349,21 @@
       <option name="project" value="LOCAL" />
       <updated>1705338654362</updated>
     </task>
-    <option name="localTasksCounter" value="27" />
+    <task id="LOCAL-00027" summary="refactoring square objects in move piece function">
+      <created>1710600397690</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1710600397690</updated>
+    </task>
+    <task id="LOCAL-00028" summary="updating workspace">
+      <created>1710600918802</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1710600918802</updated>
+    </task>
+    <option name="localTasksCounter" value="29" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -384,7 +397,9 @@
     <MESSAGE value="nullcheck incorrectly placed" />
     <MESSAGE value="implemented king movement" />
     <MESSAGE value="Updating game rules for en passant" />
-    <option name="LAST_COMMIT_MESSAGE" value="Updating game rules for en passant" />
+    <MESSAGE value="refactoring square objects in move piece function" />
+    <MESSAGE value="updating workspace" />
+    <option name="LAST_COMMIT_MESSAGE" value="updating workspace" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
   </component>
 </project>

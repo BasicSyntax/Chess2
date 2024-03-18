@@ -28,77 +28,6 @@ public class GameController {
         addEventHandlers(cb.chessBoard);
     }
 
-    private static void movePiece(Piece movingPiece, Square newSquare) {
-        Square squareOfMovingPiece = (Square) movingPiece.getParent();;
-
-        // if en passant may be possible
-        if (movingPiece.getType().equals("Pawn") && ChessUtil.isEnPassantPossible()) {
-
-            // only process en passant if the attacking piece is adjacent to the opponents pawn
-
-            //get Y coord from square
-            var yCoordinate = movingPiece.getYCoord();
-            //get X coord from moving piece
-            var xCoordinate = newSquare.getY();
-            if ((xCoordinate == 2
-                    && currentPlayerColour.equals("Black"))
-                    || (xCoordinate == 7
-                    && currentPlayerColour.equals("White"))) {
-
-                var adjacentSquare = ChessBoard.getSquare(generateSquareNameFromCoordinates(xCoordinate, yCoordinate));
-
-                var checkIfPieceIsPresent = adjacentSquare.getChildren().stream().findFirst();
-
-                checkIfPieceIsPresent.ifPresent(p -> {
-                    System.out.println("Taking piece "
-                            + p
-                            + " with "
-                            + movingPiece
-                            + " with en passant");
-                });
-                adjacentSquare.removePiece();
-            } else {
-
-                // normal circumstances
-                System.out.println("Moving piece "
-                        + movingPiece
-                        + " to "
-                        + newSquare);
-            }
-        } else {
-
-            // normal circumstances
-            System.out.println("Moving piece "
-                    + movingPiece
-                    + " to "
-                    + newSquare);
-        }
-        squareOfMovingPiece.removePiece();
-        newSquare.addPiece(movingPiece);
-        changePlayer();
-    }
-
-    private static boolean takePiece(Piece attackingPiece, Piece pieceBeingTaken) {
-        if (pieceBeingTaken.getType().equals("King")) {
-            System.out.println("ILLEGAL MOVE : cannot take a king ....how did you get to this position? please report his as a bug at basicsyntax.co.uk/OpenChess/Bugs !");
-            return false;
-        }
-        System.out.println("Taking piece "
-                + pieceBeingTaken
-                + " with "
-                + attackingPiece
-                + " on "
-                + pieceBeingTaken.getLocation());
-        Square previousSquare = (Square) attackingPiece.getParent();
-        Square newSquare = (Square) pieceBeingTaken.getParent();
-
-        previousSquare.removePiece();
-        newSquare.removePiece();
-        newSquare.addPiece(attackingPiece);
-        changePlayer();
-        return true;
-    }
-
     public static void resetClick() {
         clickedPiece = null;
         previouslyClickedPiece = null;
@@ -124,7 +53,6 @@ public class GameController {
                 // otherwise deselect piece
                 previouslyClickedPiece = clickedPiece;
                 ViewController.deselectPiece(previouslyClickedPiece);
-
 
                 switch (target) {
                     case Piece p -> {
@@ -161,6 +89,7 @@ public class GameController {
                 }
 
 
+                //if (clickedPiece != null) System.out.println(clickedPiece.getXCoord() + ", " + clickedPiece.getYCoord());
             }
 
             private void processPieceBeingClicked() {
@@ -199,5 +128,74 @@ public class GameController {
                 resetClick();
             }
         });
+    }
+
+    private static void movePiece(Piece movingPiece, Square newSquare) {
+        Square squareOfMovingPiece = (Square) movingPiece.getParent();
+
+        // if en passant may be possible
+        if (movingPiece.getType().equals("Pawn")
+                && ChessUtil.canPieceTakeAnotherInEnPassant(movingPiece, newSquare)) {
+
+//            System.out.println("Processing en passant");
+            Square enPassantableOpponentPawn = ChessBoard.getSquare(generateSquareNameFromCoordinates(newSquare.getX(), movingPiece.getYCoord()));
+
+            var checkIfPieceIsPresent = enPassantableOpponentPawn.getChildren().stream().findFirst();
+
+            checkIfPieceIsPresent.ifPresentOrElse(p -> {
+                System.out.println("Taking piece "
+                        + p
+                        + " with "
+                        + movingPiece
+                        + " with en passant");
+                enPassantableOpponentPawn.removePiece();
+            }, () -> {
+                System.out.println("ERROR: accepted en passant but no piece on square");
+            });
+
+        } else if (movingPiece.getType().equals("Pawn") && ChessUtil.confirmPawnMoveAllowsEnPassant(movingPiece, newSquare)) {
+
+            // next move may en passant
+            System.out.println("Next move may en passant");
+            if (movingPiece.getColour().equals("white")) {
+                ChessUtil.flagNextForEnPassant(ChessBoard.getSquare(Square.generateSquareNameFromCoordinates(movingPiece.getXCoord(), movingPiece.getYCoord() + 1)));
+
+            } else if (movingPiece.getColour().equals("black")) {
+                ChessUtil.flagNextForEnPassant(ChessBoard.getSquare(Square.generateSquareNameFromCoordinates(movingPiece.getXCoord(), movingPiece.getYCoord() - 1)));
+
+            }
+
+        } else {
+
+            // normal circumstances
+            System.out.println("Moving piece "
+                    + movingPiece
+                    + " to "
+                    + newSquare);
+        }
+        squareOfMovingPiece.removePiece();
+        newSquare.addPiece(movingPiece);
+        changePlayer();
+    }
+
+    private static boolean takePiece(Piece attackingPiece, Piece pieceBeingTaken) {
+        if (pieceBeingTaken.getType().equals("King")) {
+            System.out.println("ILLEGAL MOVE : cannot take a king ....how did you get to this position? please report his as a bug at basicsyntax.co.uk/OpenChess/Bugs !");
+            return false;
+        }
+        System.out.println("Taking piece "
+                + pieceBeingTaken
+                + " with "
+                + attackingPiece
+                + " on "
+                + pieceBeingTaken.getLocation());
+        Square previousSquare = (Square) attackingPiece.getParent();
+        Square newSquare = (Square) pieceBeingTaken.getParent();
+
+        previousSquare.removePiece();
+        newSquare.removePiece();
+        newSquare.addPiece(attackingPiece);
+        changePlayer();
+        return true;
     }
 }
