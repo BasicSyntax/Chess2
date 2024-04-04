@@ -81,7 +81,6 @@ public class GameController {
                             }
                             // action occurred, reset clicks
                             ViewController.deselectPiece(clickedPiece);
-                            ChessUtil.endOfTurn();
                             resetClick();
                         }
                     }
@@ -157,13 +156,7 @@ public class GameController {
 
             // next move may en passant
             System.out.println("Next move may en passant");
-            if (movingPiece.getColour().equals("white")) {
-                ChessUtil.flagNextForEnPassant(ChessBoard.getSquare(Square.generateSquareNameFromCoordinates(movingPiece.getXCoord(), movingPiece.getYCoord() + 1)));
-
-            } else if (movingPiece.getColour().equals("black")) {
-                ChessUtil.flagNextForEnPassant(ChessBoard.getSquare(Square.generateSquareNameFromCoordinates(movingPiece.getXCoord(), movingPiece.getYCoord() - 1)));
-
-            }
+            ChessUtil.flagNextForEnPassant(ChessBoard.getSquare(Square.generateSquareNameFromCoordinates(movingPiece.getXCoord(), movingPiece.getYCoord() + (movingPiece.getColour().equals("white") ? 1 : -1))));
 
         } else {
 
@@ -175,6 +168,7 @@ public class GameController {
         }
         squareOfMovingPiece.removePiece();
         newSquare.addPiece(movingPiece);
+        ChessUtil.endOfTurn();
         changePlayer();
     }
 
@@ -195,6 +189,7 @@ public class GameController {
         previousSquare.removePiece();
         newSquare.removePiece();
         newSquare.addPiece(attackingPiece);
+        ChessUtil.endOfTurn();
         changePlayer();
         return true;
     }

@@ -15,7 +15,7 @@ public class ChessUtil {
     }
 
     public static void flagNextForEnPassant(Square sq) {
-        // System.out.println("flagging square : " + convertToChessCoordinates(sq.getX(), sq.getY()) + " for en passant");
+        System.out.println(sq + " flagged for en passant");
         isEnPassantPossibleForNextMove = 2;
         whichSquareMayMakeEnPassant = sq;
     }
@@ -29,6 +29,7 @@ public class ChessUtil {
             --isEnPassantPossibleForNextMove;
         } else if (isEnPassantPossibleForNextMove == 1) {
             --isEnPassantPossibleForNextMove;
+            System.out.println("Removing held position for en passant at : " + whichSquareMayMakeEnPassant);
             whichSquareMayMakeEnPassant = null;
         }
     }
